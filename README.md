@@ -2,11 +2,11 @@
 
 **A panorama camera you wind up like an egg timer.** Put it on the table, twist the top, let go. It ticks back past everyone in one smooth turn and takes the picture on the way. Then it goes *ding*.
 
-[![The egg on a breakfast table](docs/images/page.png)](https://tiny-harness.ivo-elbert1.workers.dev/a/e7738152-2d93-4853-91e3-0c0c317d0c02)
+[![The egg on a breakfast table](docs/images/page.png)](https://tiny-harness.ivo-elbert1.workers.dev/pub/53OBUi2TSFOR4wwMMX0MAh1IzW6PY0a6vV1-uBY2fMMnS5WbJdxKBEtjojioKtZo)
 
-### [▶ Try it in the browser](https://tiny-harness.ivo-elbert1.workers.dev/a/e7738152-2d93-4853-91e3-0c0c317d0c02)
+### [▶ Try it in the browser](https://tiny-harness.ivo-elbert1.workers.dev/pub/53OBUi2TSFOR4wwMMX0MAh1IzW6PY0a6vV1-uBY2fMMnS5WbJdxKBEtjojioKtZo)
 
-(The link is private until its owner opens it to others. You can also [build the page yourself](simulator/).)
+(You can also [build the page yourself](simulator/).)
 
 ## Why it's fun
 
@@ -62,3 +62,7 @@ It finds the full circle and works out the lens by itself. If you turned less, s
 ```
 
 *Äggklocka* is Swedish for egg timer.
+
+## License
+
+[MIT](LICENSE), for everything in here: software, 3D models and documents. Build your own egg, sell it if you like, and keep the copyright notice.
