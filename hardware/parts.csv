@@ -1,0 +1,18 @@
+part,quantity,size that matters,what it does,notes
+Raspberry Pi Zero 2 W,1,65 x 30 mm,runs the camera and the motor,with a microSD card and pin header
+Raspberry Pi Camera Module 3 (standard),1,25 x 24 mm; 66 degrees along its long side,the eye,not the Wide one
+Camera cable for Pi Zero,1,about 150 mm,connects the camera,the Zero needs the narrow 22-pin end
+28BYJ-48 motor 5 V with ULN2003 board,1,28 mm; shaft 8 mm off centre,turns the top,the spring replaces it later
+6805-2RS bearing,1,25 x 37 x 7 mm,lets the top turn,
+O-ring 12 x 2.5 mm,1,fits a 13 mm groove in a 17 mm hole,the clutch,buy 2.4 and 2.65 mm as well
+MPU-6050 board (GY-521),1,21 x 16 mm; holes 15 mm apart,feels the winding and the turning,
+LiPo battery with protection,1,at most 50 x 34 x 6.5 mm (about 1200 mAh),power,check the plug polarity against the charger board
+PowerBoost 1000C or similar,1,36 x 23 mm,charges the battery and makes 5 V,at least 1 A
+Passive piezo beeper,1,,ticks and dings for now,not the kind with its own tone
+M3 x 8 self-tapping screws,11,,shell and mounts,
+M3 x 10 bolts with nuts,2,,motor,
+M2.5 x 6 screws,4,,Pi,
+M2 x 6 screws,4,,camera,
+Hook-and-loop strap 10 mm,2,,battery,never screw or glue near a LiPo
+Steel washers,about 200 g,,weight in the base,
+Yellow filament,a little,,the yolk,

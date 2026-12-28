@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>äggklocka, a panorama camera you wind up</title>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;src:url(data:font/woff2;base64,%%FONT%%) format("woff2")}
+:root{--wall:#cfe1dc;--deep:#1d2b2a;--soft:#48605c;--shell:#fbfaf5;--yolk:#ffae00;--pad:clamp(18px,4.2vw,60px);color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+main{min-width:0}body{margin:0;background:var(--wall);color:var(--deep);font:400 clamp(17px,1.25vw,20px)/1.5 "Familjen Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+h1{font-size:clamp(58px,10.4vw,160px);line-height:1.04;margin-top:-.1em;letter-spacing:-.055em;font-weight:600}
+h2{font-size:clamp(34px,4.6vw,66px);line-height:1;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+p{max-width:34em;text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+header{display:grid;grid-template-columns:1fr minmax(0,21em);align-items:end;gap:20px 40px;padding:clamp(16px,2.4vh,30px) var(--pad) clamp(14px,2vh,24px)}
+header p{font-size:clamp(18px,1.5vw,23px);line-height:1.3;padding-bottom:.3em}
+#stage{position:relative;height:clamp(360px,50svh,720px);overflow:hidden;background:#b9d2cd}
+#room{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#hint{position:absolute;left:calc(50% + 84px);bottom:22px;pointer-events:none;background:var(--deep);color:var(--shell);padding:7px 16px 8px;border-radius:99px;white-space:nowrap}
+#go{position:absolute;left:0;top:0;border:0;background:var(--yolk);padding:7px 15px 8px;border-radius:99px;font-weight:600;white-space:nowrap}
+.nogl #room,.nogl #hint{display:none}.nogl::after{content:"This camera needs WebGL, and your browser has it switched off. The pictures below still work.";position:absolute;inset:auto var(--pad) 30px}
+#track{overflow-x:auto;background:var(--shell);scrollbar-width:none}#track::-webkit-scrollbar{display:none}
+#film{position:relative;aspect-ratio:3600/573;min-width:760px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),#d9ddd4 calc(100%/12 - 1px) calc(100%/12))}
+#strip{position:absolute;inset:0;width:100%;height:100%;display:block}
+#film span{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);color:var(--soft);background:var(--shell);padding-right:.6em}.used span{display:none}
+#head{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--yolk);opacity:0}.on #head{opacity:1}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:13px var(--pad)}
+.num{font-weight:600;font-size:1.35em;font-variant-numeric:tabular-nums;min-width:7.2em;letter-spacing:-.02em;line-height:1}.num span+span{color:var(--soft);font-weight:400;margin-left:.45em}
+#say{flex:1 1 15em;color:var(--soft)}
+.b{border:1.5px solid var(--deep);background:none;border-radius:99px;padding:7px 17px 8px;line-height:1.3;white-space:nowrap;transition:background .15s,color .15s}.b:hover:not(:disabled){background:var(--deep);color:var(--shell)}.b:disabled{opacity:.35;cursor:default}.b.full{background:var(--deep);color:var(--shell)}#sound{border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:8px}
+section{padding:clamp(70px,11vw,160px) var(--pad) 0}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px var(--pad)}.how p+p{margin-top:1em}
+figure{margin-top:clamp(44px,6vw,84px)}figure .pan{overflow-x:auto;margin-inline:calc(var(--pad)*-1);scrollbar-width:thin}figure img{display:block;width:100%;min-width:900px;height:auto}
+.cut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px var(--pad);align-items:center}.cut .pan{margin:0;overflow:visible}.cut img{min-width:0}
+figcaption{padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px var(--pad)}figcaption b{font-size:1.25em;line-height:1.25;letter-spacing:-.015em}.cut figcaption{display:block;padding:0}.cut b{display:block;margin-bottom:.35em}
+.time{display:flex;justify-content:space-between;margin-inline:calc(var(--pad)*-1);padding:6px var(--pad) 0;font-variant-numeric:tabular-nums;color:var(--soft);font-size:.86em}
+.inside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px var(--pad);align-items:center}
+.box{position:relative;height:min(860px,94svh);min-height:600px}#open{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#parts{list-style:none;position:absolute;inset:0;pointer-events:none}#parts li{position:absolute;top:0;right:0;width:min(42%,15em);line-height:1.22;font-size:.88em;color:var(--soft)}#parts b{color:var(--deep);display:block}
+label{display:block;margin-top:34px;font-weight:600}input[type=range]{appearance:none;-webkit-appearance:none;width:min(100%,360px);height:44px;background:none;display:block;cursor:grab}input::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:var(--deep)}input::-moz-range-track{height:4px;border-radius:9px;background:var(--deep)}input::-webkit-slider-thumb{-webkit-appearance:none;width:27px;height:34px;margin-top:-16px;background:var(--shell);border:1.5px solid var(--deep);border-radius:50%/58% 58% 42% 42%}input::-moz-range-thumb{width:25px;height:32px;background:var(--shell);border:1.5px solid var(--deep);border-radius:50%/58% 58% 42% 42%}
+dl{margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}dt{font-weight:600}dd{color:var(--soft)}
+footer{padding:clamp(60px,9vw,120px) var(--pad) 48px;color:var(--soft);font-size:.9em}
+@media(max-width:820px){#hint{left:50%;bottom:auto;top:12px;transform:translateX(-50%)}header,.how,.cut,.inside,figcaption{grid-template-columns:minmax(0,1fr)}header{gap:12px}#stage{height:46svh;min-height:330px}main{display:flex;flex-direction:column}#stage{order:-3}#track{order:-2}.bar{order:-1}dl{grid-template-columns:1fr 1fr}.num{min-width:0;flex:1 0 100%}#say{flex-basis:100%;order:-1;min-height:1.5em}.box{height:640px}.cut .pan{margin-inline:calc(var(--pad)*-1)}#parts li{width:30%}#parts span{display:none}}
+</style></head><body>
+<header><h1>äggklocka</h1><p>A panorama camera you wind up like an egg timer. Put it on the table, twist, let go. It ticks back past everyone and takes the picture.</p></header>
+<main>
+<div id="stage"><canvas id="room" tabindex="0" role="application" aria-label="The camera on a breakfast table. Arrow keys wind it, Enter lets go."></canvas><div id="hint">Drag sideways to wind it, then let go</div><button id="go" hidden>Run!</button></div>
+<div class="bar"><div class="num"><span id="deg">0°</span><span id="sec">0.0 s</span></div><div id="say" role="status">Everyone is having breakfast.</div><button class="b" id="save" hidden>Save picture</button><button class="b" data-wind="90">A quarter</button><button class="b" data-wind="180">Half</button><button class="b full" data-wind="360">All the way</button><button class="b" id="sound" aria-pressed="true">Sound is on</button></div>
+<div id="track"><div id="film"><canvas id="strip" width="3600" height="573" role="img" aria-label="Your picture"></canvas><div id="head"></div><span>Your picture comes out here</span></div></div>
+
+<section class="how"><h2>You wind it past the people you want</h2><div><p>The top half turns, and the lens turns with it. A quarter turn gets you two friends and the jam. A full turn gets you the whole room.</p><p>That is the only control. There is no button and no screen, and nobody has to stand up and be the photographer.</p></div></section>
+
+<section style="padding-top:0">
+<figure><div class="pan" tabindex="0" role="group" aria-label="Full panorama"><img alt="A full circle around a breakfast table, with everyone posing and a very long black cat" src="%%P1%%"></div><div class="time" aria-hidden="true"><span>0 s</span><span>3 s</span><span>6 s</span><span>9 s</span><span>12 s, ding</span></div>
+<figcaption><b>One picture, twelve seconds long</b><p>The camera builds the circle from 900 thin slivers, one after another, so the right edge is twelve seconds younger than the left. The cat is not that long. It was walking along with the lens.</p></figcaption></figure>
+<figure><div class="pan" tabindex="0" role="group" aria-label="Panorama with one guest several times"><img alt="The same breakfast, with Ove in the picture three times, blinking in all of them" src="%%P2%%"></div>
+<figcaption><b>Ove, Ove and Ove</b><p>Once the lens has passed you, get up and run around behind it. Arrive before it does and you are in the picture again. Nothing is edited. Ove is just very quick, and he blinked every time.</p></figcaption></figure>
+<figure class="cut"><div class="pan"><img alt="A quarter turn: Amina with her arms up, and Stig raising his mug" src="%%P3%%"></div><figcaption><b>A quarter turn takes three seconds</b><p>That is long enough to put your cup down and look nice. Stig decided to keep his.</p></figcaption></figure>
+</section>
+
+<section class="inside"><div><h2>Mostly spring</h2><p style="margin-top:1em">Your hand does the turning, and the spring gives it back at a steady pace. The battery only has to take the picture. The bell at the end is a real bell.</p><label for="pull">Open the egg</label><input id="pull" type="range" min="0" max="100" value="100"></div>
+<div class="box"><canvas id="open" role="img" aria-label="The camera taken apart: weight, battery, spring, gears, camera, bell and shell"></canvas><ul id="parts"><li><b>Steel weight</b><span>so it stays put</span></li><li><b>Battery</b><span>for the picture only</span></li><li><b>Spring</b><span>wound by you</span></li><li><b>Gears</b><span>they make the ticking</span></li><li><b>Camera</b><span>on the axis, so it turns on the spot</span></li><li><b>Bell</b><span>you can relax now</span></li><li><b>Shell</b><span>yolk included</span></li></ul></div></section>
+
+<section><h2>Specifications</h2><dl>
+<div><dt>Size</dt><dd>84 mm wide, 100 mm tall. A goose would be impressed.</dd></div><div><dt>Turn</dt><dd>Up to 360°, either way. 30° a second.</dd></div><div><dt>View</dt><dd>32° up and 21° down, so it gets the faces and the breakfast.</dd></div><div><dt>Picture</dt><dd>3,000 pixels tall and up to 18,850 wide.</dd></div>
+<div><dt>Focus</dt><dd>Fixed. Sharp from the plates to the far wall.</dd></div><div><dt>Controls</dt><dd>One. You are holding it.</dd></div><div><dt>Self-timer</dt><dd>It is one.</dd></div><div><dt>Eggs</dt><dd>12 seconds is not enough. Use a pan and a different timer.</dd></div></dl></section>
+</main><footer><p><i>Äggklocka</i> is Swedish for egg timer. This camera doesn’t exist, and its specifications are made up. The pictures on this page were really taken by it, though, one sliver at a time.</p></footer>
+<script>%%JS%%</script></body></html>
